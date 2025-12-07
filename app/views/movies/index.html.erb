@@ -1,0 +1,10 @@
+<% @movies.each do |movie| %>
+  <section class="movie">
+    <div class="summary">
+      <h2><%= link_to movie.title, movie %></h2>
+      <h3><%= price(movie) %></h3>
+      <p><%= day_and_time(movie) %></p>
+      <p><%= truncate(movie.description, length: 30, separator: " ") %></p>
+    </div>
+  </section>
+<% end %>
