@@ -1,4 +1,7 @@
 <%= form_with(model: movie) do |f| %>  
+
+  <%= render "shared/error", object: movie%>
+
   <%= f.label :title %>
   <%= f.text_field :title %>
 
@@ -6,7 +9,7 @@
   <%= f.text_area :description, rows: 7 %>
 
   <%= f.label :rating %>
-  <%= f.text_field :rating %>
+  <%= f.select :rating, Movie::RATINGS, prompt: "Pick one" %>
 
   <%= f.label :released_on %>
   <%= f.date_select :released_on, {}, {class: "date"} %>
@@ -22,8 +25,6 @@
 
   <%= f.label :duration %>
   <%= f.text_field :duration %>
-
-
 
   <%= f.submit %>
 <% end %>
